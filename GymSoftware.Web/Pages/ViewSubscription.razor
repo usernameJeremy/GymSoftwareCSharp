@@ -1,0 +1,25 @@
+﻿@using GymSoftware.Web.Models;
+@using Microsoft.AspNetCore.Authorization
+
+@page "/view-subscription"
+@attribute [Authorize]
+
+<h3 style="color: #333;">Mijn Abonnement</h3>
+@if (Subscription != null)
+{
+    <p style="color: #333;">Status: @Subscription.Status</p>
+    <p style="color: #333;">Bedrag: @Subscription.Amount €</p>
+}
+else
+{
+    <p style="color: #333;">Geen abonnement gevonden.</p>
+}
+
+@code {
+    private SubscriptionModel Subscription = new() { Status = "Actief", Amount = 19.99m };
+
+    protected override void OnInitialized()
+    {
+        // Simuleer data, later via API
+    }
+}

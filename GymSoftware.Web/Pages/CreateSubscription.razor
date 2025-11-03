@@ -1,0 +1,63 @@
+﻿@using GymSoftware.Web.Models
+
+@page "/create-subscription"
+
+<div style="padding: 20px; background-color: #f5f5f5; text-align: center;">
+    <h2 style="color: #333;">Abonnement Aanmaken</h2>
+    <form @onsubmit="HandleCreateSubscription" style="display: inline-block; text-align: left;">
+        <div style="margin: 10px 0;">
+            <label style="display: block; color: #333;">Naam:</label>
+            <input @bind="Model.User.Name" placeholder="Jouw naam" required style="padding: 5px; width: 200px;" />
+        </div>
+        <div style="margin: 10px 0;">
+            <label style="display: block; color: #333;">Email:</label>
+            <input @bind="Model.User.Email" type="email" placeholder="jouw@email.com" required style="padding: 5px; width: 200px;" />
+        </div>
+        <div style="margin: 10px 0;">
+            <label style="display: block; color: #333;">Bedrag (€):</label>
+            <input @bind="Model.Amount" type="number" step="0.01" value="19.99" required style="padding: 5px; width: 200px;" />
+        </div>
+        <button type="submit" style="padding: 5px 15px; background-color: #28a745; color: white; border: none; cursor: pointer;">Betaal</button>
+    </form>
+    @if (Result != null)
+    {
+        <p style="color: @ResultColor;">Result: @Result.ResultCode - @Result.ResultDescription</p>
+        @if (Result.ResultData != null)
+        {
+            <p style="color: #333;">Data: @Result.ResultData.User.Name (@Result.ResultData.User.Email), Bedrag: @Result.ResultData.Amount €</p>
+        }
+    }
+</div>
+
+@code {
+    private SubscriptionModel Model = new SubscriptionModel { Status = "Actief" };
+    private Result<SubscriptionModel> Result;
+    private string ResultColor => Result?.ResultCode == 0 ? "#28a745" : "#dc3545";
+
+    private void HandleCreateSubscription()
+    {
+        if (string.IsNullOrEmpty(Model.User.Name) || string.IsNullOrEmpty(Model.User.Email) || Model.Amount <= 0)
+        {
+            Result = new Result<SubscriptionModel>
+                {
+                    ResultCode = 1,
+                    ResultDescription = "Ongeldige invoer, controleer naam, email en bedrag."
+                };
+            return;
+        }
+
+        Result = new Result<SubscriptionModel>
+            {
+                ResultCode = 0,
+                ResultDescription = "Abonnement succesvol aangemaakt.",
+                ResultData = new SubscriptionModel
+                {
+                    User = new UserModel { Name = Model.User.Name, Email = Model.User.Email },
+                    Amount = Model.Amount,
+                    Status = Model.Status
+                }
+            };
+
+        Model = new SubscriptionModel { Status = "Actief" }; // Reset formulier
+    }
+}

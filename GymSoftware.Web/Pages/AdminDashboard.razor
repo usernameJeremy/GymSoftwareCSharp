@@ -1,0 +1,43 @@
+﻿@using GymSoftware.Web.Models  
+@using Microsoft.AspNetCore.Authorization
+
+@page "/admin-dashboard"
+@attribute [Authorize(Roles = "Admin")]
+
+<h3>Beheerder Dashboard</h3>
+<input @bind="SearchQuery" placeholder="Zoek op naam/email" />
+<button @onclick="Search">Zoek</button>
+
+@if (Users != null)
+{
+    <table>
+        <tr><th>Naam</th><th>Email</th><th>Acties</th></tr>
+        @foreach (var user in Users)
+        {
+            <tr>
+                <td>@user.Name</td>
+                <td>@user.Email</td>
+                <td>
+                    <button @onclick="() => Cancel(user.Id)">Opzeggen</button>
+                </td>
+            </tr>
+        }
+    </table>
+}
+
+@code {
+    private string SearchQuery;
+    private List<UserModel> Users;
+
+    private void Search()
+    {
+        // Zoek logica (later via API)
+        Users = new List<UserModel> { new UserModel { Id = 1, Name = "Test", Email = "test@example.com" } };
+    }
+
+    private void Cancel(int id)
+    {
+        // Opzeggen logica (later via API)
+        Console.WriteLine($"Abonnement {id} opgezegd");
+    }
+}

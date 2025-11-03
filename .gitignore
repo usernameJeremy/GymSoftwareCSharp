@@ -1,0 +1,36 @@
+# Visual Studio
+.vs/
+*.vsidx
+*.suo
+*.user
+bin/
+obj/
+
+# NuGet Packages
+packages/
+*.nupkg
+
+# Build output
+bin/
+obj/
+
+# Test Results
+TestResults/
+
+# Local app data
+AppData/
+
+# Logs and databases (lokaal)
+*.log
+*.sqlite
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+
+# Secret files (bijv. API-keys)
+appsettings.Development.json
+appsettings.local.json
